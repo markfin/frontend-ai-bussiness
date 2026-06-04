@@ -1,0 +1,21 @@
+# Netlify configuration for Next.js (App Router)
+
+[build]
+  # Keep defaults; build/publish are usually set in Netlify UI.
+
+# SPA-style fallback so direct navigation to routes doesn't 404.
+# This makes Netlify serve the Next.js index page for unknown paths.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
+# Don't rewrite framework/static assets.
+# (Optional safety; Netlify will still serve these directly.)
+[[redirects]]
+  from = "/_next/*"
+  to = "/_next/:splat"
+  status = 200
+  force = false
+
