@@ -3,19 +3,25 @@
 [build]
   # Keep defaults; build/publish are usually set in Netlify UI.
 
-# SPA-style fallback so direct navigation to routes doesn't 404.
-# This makes Netlify serve the Next.js index page for unknown paths.
+# NOTE:
+# For a Next.js app deployed with `.next` as the publish directory,
+# we must NOT rewrite `/_next/*` requests to `/index.html`.
+# Otherwise Next static chunks return HTML (wrong MIME type) and fail to load.
+#
+# Keep Netlify rules focused and avoid catch-all rewrites.
+
+# Ensure `_next/*` and `_next/static/*` assets are served as-is (avoid HTML fallback -> wrong MIME).
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/_next/static/*"
+  to = "/_next/static/:splat"
   status = 200
   force = true
 
-# Don't rewrite framework/static assets.
-# (Optional safety; Netlify will still serve these directly.)
 [[redirects]]
   from = "/_next/*"
   to = "/_next/:splat"
   status = 200
-  force = false
+  force = true
+
+
 
